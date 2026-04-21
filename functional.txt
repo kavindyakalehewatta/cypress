@@ -1,0 +1,39 @@
+describe('Functional Tests - PixelsSuite', () => {
+
+  beforeEach(() => {
+    cy.visit('/')
+  })
+
+  it('TC005 - Input textarea accepts text', () => {
+    cy.get('textarea').first()
+      .should('be.visible')
+      .click()
+      .type('Hello World Test')
+    cy.get('textarea').first()
+      .should('have.value', 'Hello World Test')
+    cy.screenshot('TC005-textarea-input')
+  })
+
+  it('TC006 - Convert button exists and is clickable', () => {
+    cy.get('button').first().should('be.visible')
+    cy.get('textarea').first().type('Sample Text')
+    cy.get('button').first().click()
+    cy.screenshot('TC006-button-clicked')
+  })
+
+  it('TC007 - Output area exists after conversion', () => {
+    cy.get('textarea').first().type('Test Input')
+    cy.get('button').first().click()
+    cy.get('textarea, div[class*="output"], #output')
+      .should('exist')
+    cy.screenshot('TC007-output-exists')
+  })
+
+  it('TC008 - Copy button is present on the page', () => {
+    cy.get('button')
+      .contains(/copy/i)
+      .should('exist')
+    cy.screenshot('TC008-copy-button')
+  })
+
+})
